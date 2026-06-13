@@ -1,0 +1,46 @@
+<!-- ===================== DASHBOARD (after sign in) ===================== -->
+<section id="view-dashboard" class="view card" hidden>
+  <div class="lang-toggle">
+    <button type="button" class="lang-btn" data-lang="tr">TR</button>
+    <button type="button" class="lang-btn" data-lang="en">EN</button>
+  </div>
+
+  <div class="brand">
+    <img class="brand-logo" alt="Valeo">
+    <span class="brand-wordmark" hidden>VALEO</span>
+  </div>
+
+  <h1 class="title">
+    <span data-i18n="welcome"></span>, <span id="dash-name"></span>
+  </h1>
+  <p class="subtitle" data-i18n="dashSubtitle"></p>
+
+  <div class="info-row">
+    <span class="info-label" data-i18n="yourAccount"></span>
+    <span id="dash-email" class="info-value"></span>
+  </div>
+
+  <!-- Placeholder area for real portal content (links, apps, announcements). -->
+  <div class="panel" data-i18n="portalPlaceholder"></div>
+
+  <button type="button" id="btn-signout" class="btn btn-outline" data-i18n="signOut"></button>
+</section>
+
+<!-- ===================== SIGNED OUT ===================== -->
+<section id="view-signedout" class="view card" hidden>
+  <div class="brand">
+    <img class="brand-logo" alt="Valeo">
+    <span class="brand-wordmark" hidden>VALEO</span>
+  </div>
+
+  <div class="badge badge-ok" aria-hidden="true">&#10003;</div>
+  <h1 class="title" data-i18n="signedOut"></h1>
+  <p class="subtitle" data-i18n="signedOutMessage"></p>
+
+  <button type="button" id="btn-reenter" class="btn btn-primary" data-i18n="signInAgain"></button>
+
+  <p class="foot-note">
+    <a class="link google-logout" target="_blank" rel="noopener" data-i18n="fullGoogleLogout"></a>
+  </p>
+  <p class="foot-note" data-i18n="signedOutNote"></p>
+</section>

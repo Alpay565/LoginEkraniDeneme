@@ -1,0 +1,7 @@
+# Only the Apps Script sources inside rootDir (src/) should be pushed.
+# Ignore everything, then whitelist the file types Apps Script accepts.
+**/**
+
+!appsscript.json
+!*.gs
+!*.html

@@ -1,0 +1,156 @@
+<style>
+  :root {
+    --brand: #00A651;          /* overridden at runtime from Config.gs BRAND_COLOR */
+    --brand-dark: #007a3d;
+    --ink: #1f2933;
+    --muted: #6b7280;
+    --bg1: #0b3d2e;
+    --bg2: #00A651;
+    --card: #ffffff;
+    --radius: 16px;
+    --shadow: 0 18px 50px rgba(0, 0, 0, .18);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: linear-gradient(135deg, var(--bg1), var(--bg2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .app { width: 100%; max-width: 420px; }
+
+  .card {
+    position: relative;
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 40px 32px 32px;
+    text-align: center;
+    animation: rise .35s ease;
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .brand {
+    min-height: 56px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .brand-logo { max-width: 180px; max-height: 64px; object-fit: contain; }
+  .brand-wordmark {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--brand);
+  }
+
+  .title { font-size: 22px; margin: 4px 0 6px; }
+  .subtitle { color: var(--muted); font-size: 14px; margin: 0 0 22px; line-height: 1.5; }
+
+  .account { font-size: 14px; margin: 0 0 22px; }
+  .account strong { display: block; margin-top: 4px; word-break: break-all; }
+
+  .btn {
+    display: inline-block;
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+    padding: 13px 18px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .05s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary {
+    background: var(--brand);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, .18);
+  }
+  .btn-primary:hover { background: var(--brand-dark); }
+  .btn-outline {
+    background: #fff;
+    color: var(--brand);
+    border: 1.5px solid var(--brand);
+  }
+  .btn-outline:hover { background: rgba(0, 0, 0, .04); }
+
+  .link {
+    display: inline-block;
+    margin-top: 8px;
+    color: var(--brand);
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .link:hover { text-decoration: underline; }
+
+  .foot-note { margin: 16px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+  .foot-note .support-contact { color: var(--brand); text-decoration: none; }
+  .foot-note .support-contact:hover { text-decoration: underline; }
+
+  .lang-toggle { position: absolute; top: 14px; right: 14px; display: flex; gap: 4px; }
+  .lang-btn {
+    border: 1px solid #e2e6ea;
+    background: #f7f9fa;
+    color: var(--muted);
+    border-radius: 6px;
+    padding: 3px 9px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .lang-btn.is-active { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+  .badge {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    margin: 0 auto 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: 800;
+    color: #fff;
+  }
+  .badge-error { background: #e23b3b; }
+  .badge-ok { background: var(--brand); }
+
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    background: #f6f8f9;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin: 0 0 18px;
+    text-align: left;
+  }
+  .info-label { color: var(--muted); font-size: 13px; }
+  .info-value { font-weight: 600; font-size: 13px; word-break: break-all; }
+
+  .panel {
+    background: #f6f8f9;
+    border: 1px dashed #d6dde1;
+    border-radius: 10px;
+    padding: 18px;
+    margin: 0 0 20px;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: left;
+    line-height: 1.5;
+  }
+</style>

@@ -1,0 +1,13 @@
+# --- clasp / Node ---
+node_modules/
+npm-debug.log*
+
+# clasp OAuth credentials — NEVER commit. Treat like a password.
+.clasprc.json
+
+# --- OS / editor noise ---
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/

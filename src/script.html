@@ -1,0 +1,84 @@
+<script>
+  (function () {
+    var boot = window.VALEO_BOOT || { user: {}, config: {} };
+    var user = boot.user || {};
+    var cfg = boot.config || {};
+
+    // ---- Theme: apply the brand color chosen in Config.gs ----
+    if (cfg.brandColor) {
+      document.documentElement.style.setProperty('--brand', cfg.brandColor);
+    }
+
+    // ---- Logo: set src on every logo slot, with a wordmark fallback ----
+    var logoSrc = boot.logoSrc || '';
+    var logos = document.querySelectorAll('.brand-logo');
+    for (var i = 0; i < logos.length; i++) {
+      (function (img) {
+        if (logoSrc) {
+          img.onerror = function () { showWordmark(img); };
+          img.src = logoSrc;
+        } else {
+          showWordmark(img);
+        }
+      })(logos[i]);
+    }
+    function showWordmark(img) {
+      img.style.display = 'none';
+      var wm = img.parentNode ? img.parentNode.querySelector('.brand-wordmark') : null;
+      if (wm) wm.hidden = false;
+    }
+
+    // ---- Fill in identity / config text ----
+    setText('login-email', user.email);
+    setText('denied-email', user.email);
+    setText('dash-name', user.name || user.email);
+    setText('dash-email', user.email);
+
+    var support = cfg.supportContact || '';
+    forEach('.support-contact', function (a) {
+      a.textContent = support;
+      a.href = 'mailto:' + support;
+    });
+    forEach('.google-logout', function (a) {
+      a.href = cfg.logoutUrl || 'https://accounts.google.com/Logout';
+    });
+
+    // ---- Language ----
+    applyI18n();
+    updateLangButtons();
+    forEach('[data-lang]', function (b) {
+      b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
+    });
+
+    // ---- Routing: pick the starting view ----
+    showView(user.allowed ? 'view-login' : 'view-denied');
+
+    // ---- Button wiring ----
+    on('btn-signin', function () { showView('view-dashboard'); });
+    on('btn-signout', function () { showView('view-signedout'); });
+    on('btn-reenter', function () { window.location.reload(); });
+    on('btn-switch', function () {
+      window.open(cfg.logoutUrl || 'https://accounts.google.com/Logout', '_blank', 'noopener');
+    });
+
+    // ---- helpers ----
+    function showView(id) {
+      var views = document.querySelectorAll('.view');
+      for (var i = 0; i < views.length; i++) {
+        views[i].hidden = (views[i].id !== id);
+      }
+    }
+    function setText(id, val) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = val || '';
+    }
+    function on(id, fn) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener('click', fn);
+    }
+    function forEach(selector, fn) {
+      var nodes = document.querySelectorAll(selector);
+      for (var i = 0; i < nodes.length; i++) { fn(nodes[i]); }
+    }
+  })();
+</script>

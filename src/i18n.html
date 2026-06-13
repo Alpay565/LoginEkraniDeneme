@@ -1,0 +1,89 @@
+<script>
+  // Bilingual (TR/EN) string table. Default language is Turkish; the choice
+  // is remembered per browser in localStorage.
+  window.I18N = {
+    tr: {
+      employeeLogin: 'Çalışan Girişi',
+      loginSubtitle: 'Devam etmek için lütfen Valeo hesabınızla giriş yapın.',
+      signedInAs: 'Oturum açan hesap:',
+      signIn: 'Giriş Yap',
+      ssoNote: 'Kimlik doğrulama Google Workspace (SSO) ile yapılır; ayrı bir şifre gerekmez.',
+
+      welcome: 'Hoş geldiniz',
+      dashSubtitle: 'Valeo Çalışan Portalına başarıyla giriş yaptınız.',
+      yourAccount: 'Hesabınız',
+      portalPlaceholder: 'Portal içeriği buraya eklenecek (duyurular, bağlantılar, uygulamalar...).',
+      signOut: 'Çıkış Yap',
+
+      accessDenied: 'Erişim Reddedildi',
+      deniedMessage: 'Bu uygulama yalnızca Valeo çalışanları içindir.',
+      deniedSignedInAs: 'Şu hesapla oturum açtınız:',
+      switchAccount: 'Farklı bir hesapla giriş yapın',
+      contactSupport: 'Yardım için BT desteği ile iletişime geçin:',
+
+      signedOut: 'Çıkış Yapıldı',
+      signedOutMessage: 'Uygulamadan çıkış yaptınız.',
+      signInAgain: 'Tekrar Giriş Yap',
+      fullGoogleLogout: 'Google hesabından tamamen çıkış yap',
+      signedOutNote: 'Bu sekmeyi güvenle kapatabilirsiniz.'
+    },
+    en: {
+      employeeLogin: 'Employee Login',
+      loginSubtitle: 'Please sign in with your Valeo account to continue.',
+      signedInAs: 'Signed in as:',
+      signIn: 'Sign In',
+      ssoNote: 'Authentication is handled by Google Workspace (SSO); no separate password is required.',
+
+      welcome: 'Welcome',
+      dashSubtitle: 'You have successfully signed in to the Valeo Employee Portal.',
+      yourAccount: 'Your account',
+      portalPlaceholder: 'Portal content goes here (announcements, links, apps...).',
+      signOut: 'Sign Out',
+
+      accessDenied: 'Access Denied',
+      deniedMessage: 'This application is for Valeo employees only.',
+      deniedSignedInAs: 'You are signed in as:',
+      switchAccount: 'Sign in with a different account',
+      contactSupport: 'Contact IT support for help:',
+
+      signedOut: 'Signed Out',
+      signedOutMessage: 'You have been signed out of the application.',
+      signInAgain: 'Sign In Again',
+      fullGoogleLogout: 'Sign out of Google completely',
+      signedOutNote: 'You can safely close this tab.'
+    }
+  };
+
+  window.VALEO_LANG = (function () {
+    try { return localStorage.getItem('valeo_lang') || 'tr'; } catch (e) { return 'tr'; }
+  })();
+
+  function t(key) {
+    var dict = window.I18N[window.VALEO_LANG] || window.I18N.tr;
+    return (dict[key] != null) ? dict[key] : key;
+  }
+
+  function applyI18n(root) {
+    var scope = root || document;
+    var nodes = scope.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].textContent = t(nodes[i].getAttribute('data-i18n'));
+    }
+    document.documentElement.lang = window.VALEO_LANG;
+  }
+
+  function setLang(lang) {
+    if (!window.I18N[lang]) return;
+    window.VALEO_LANG = lang;
+    try { localStorage.setItem('valeo_lang', lang); } catch (e) {}
+    applyI18n();
+    updateLangButtons();
+  }
+
+  function updateLangButtons() {
+    var btns = document.querySelectorAll('[data-lang]');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle('is-active', btns[i].getAttribute('data-lang') === window.VALEO_LANG);
+    }
+  }
+</script>

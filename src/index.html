@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <base target="_top">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <?!= include('styles'); ?>
+  </head>
+  <body>
+    <main class="app">
+      <!-- Views are hidden by default; client JS reveals exactly one. -->
+      <?!= include('login'); ?>
+      <?!= include('dashboard'); ?>
+    </main>
+
+    <!-- Trusted, server-resolved data handed to the page. -->
+    <script>
+      window.VALEO_BOOT = <?!= boot ?>;
+    </script>
+
+    <?!= include('i18n'); ?>
+    <?!= include('script'); ?>
+  </body>
+</html>

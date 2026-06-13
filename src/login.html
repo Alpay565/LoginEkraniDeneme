@@ -1,0 +1,53 @@
+<!-- ===================== LOGIN / LANDING (allowed users) ===================== -->
+<section id="view-login" class="view card" hidden>
+  <div class="lang-toggle">
+    <button type="button" class="lang-btn" data-lang="tr">TR</button>
+    <button type="button" class="lang-btn" data-lang="en">EN</button>
+  </div>
+
+  <div class="brand">
+    <img class="brand-logo" alt="Valeo">
+    <span class="brand-wordmark" hidden>VALEO</span>
+  </div>
+
+  <h1 class="title" data-i18n="employeeLogin"></h1>
+  <p class="subtitle" data-i18n="loginSubtitle"></p>
+
+  <p class="account">
+    <span data-i18n="signedInAs"></span>
+    <strong id="login-email"></strong>
+  </p>
+
+  <button type="button" id="btn-signin" class="btn btn-primary" data-i18n="signIn"></button>
+
+  <p class="foot-note" data-i18n="ssoNote"></p>
+</section>
+
+<!-- ===================== ACCESS DENIED (non-Valeo accounts) ===================== -->
+<section id="view-denied" class="view card" hidden>
+  <div class="lang-toggle">
+    <button type="button" class="lang-btn" data-lang="tr">TR</button>
+    <button type="button" class="lang-btn" data-lang="en">EN</button>
+  </div>
+
+  <div class="brand">
+    <img class="brand-logo" alt="Valeo">
+    <span class="brand-wordmark" hidden>VALEO</span>
+  </div>
+
+  <div class="badge badge-error" aria-hidden="true">!</div>
+  <h1 class="title" data-i18n="accessDenied"></h1>
+  <p class="subtitle" data-i18n="deniedMessage"></p>
+
+  <p class="account">
+    <span data-i18n="deniedSignedInAs"></span>
+    <strong id="denied-email"></strong>
+  </p>
+
+  <a class="link" id="btn-switch" data-i18n="switchAccount"></a>
+
+  <p class="foot-note">
+    <span data-i18n="contactSupport"></span>
+    <a class="support-contact" href="#"></a>
+  </p>
+</section>
