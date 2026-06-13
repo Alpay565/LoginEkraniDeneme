@@ -29,7 +29,7 @@
  * ===================================================================== */
 
 /** METHOD A: paste your Google Drive FILE ID between the quotes. */
-var LOGO_DRIVE_FILE_ID = '';
+var LOGO_DRIVE_FILE_ID = '19SWUei7Rio5AbOEFv682ObI4kJugYGMU/view?usp=sharing';
 
 /** METHOD B: OR paste a full image URL between the quotes. */
 var LOGO_URL = '';
